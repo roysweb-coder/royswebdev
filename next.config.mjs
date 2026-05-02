@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // trailingSlash: true, // Comment out to fix GitHub Pages issue
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -12,7 +13,6 @@ const nextConfig = {
       },
     ],
   },
-  trailingSlash: true,
   // Tambahkan baris ini untuk mematikan indikator Turbopack (tanda N)
   devIndicators: {
     buildActivity: false,

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { notFound } from "next/navigation"
 import { use } from "react"
 import { ArticleLikeButton } from "@/components/article-like-button"
+import { ArticleThumbsUpButton } from "@/components/article-thumbs-up-button"
 import { ArticleComments } from "@/components/article-comments"
 
 const articles: Record<string, {
@@ -138,6 +139,12 @@ const categoryColors: Record<string, string> = {
   Project: "bg-purple-500/20 text-purple-400 border-purple-500/30",
 }
 
+// For static export with dynamic routes, allow dynamic params
+// This will generate HTML files for each route at build time if possible
+export const dynamicParams = true
+
+// Note: With "use client", we rely on Next.js to pre-render known paths
+// at build time using fallback behavior
 export default function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params)
   const article = articles[slug]
@@ -220,9 +227,12 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
             </div>
           </article>
 
-          {/* Likes Section */}
+{/* Like and Thumbs Up Section */}
           <div className="border-t border-border pt-10 mt-10">
-            <ArticleLikeButton articleSlug={slug} />
+            <div className="flex flex-wrap items-center gap-4">
+              <ArticleLikeButton articleSlug={slug} />
+              <ArticleThumbsUpButton articleSlug={slug} />
+            </div>
           </div>
 
           {/* Comments Section */}
